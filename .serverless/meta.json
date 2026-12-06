@@ -1,0 +1,1349 @@
+{
+  "C:\\Users\\steve\\workspace\\Java\\adapter-policy-api\\serverless.yml": {
+    "versionFramework": "4.48.0",
+    "servicePath": "C:\\Users\\steve\\workspace\\Java\\adapter-policy-api\\serverless.yml",
+    "serviceConfigFileName": "serverless.yml",
+    "service": {
+      "service": "adapter-policy-api",
+      "frameworkVersion": "4",
+      "provider": {
+        "name": "aws",
+        "runtime": "java21",
+        "region": "ap-southeast-2",
+        "memorySize": 512,
+        "timeout": 15,
+        "environment": {
+          "APP_ENV": "dev"
+        },
+        "stage": "dev",
+        "versionFunctions": true,
+        "compiledCloudFormationTemplate": {
+          "AWSTemplateFormatVersion": "2010-09-09",
+          "Description": "The AWS CloudFormation template for this Serverless application",
+          "Resources": {
+            "OverduePoliciesLogGroup": {
+              "Type": "AWS::Logs::LogGroup",
+              "Properties": {
+                "LogGroupName": "/aws/lambda/adapter-policy-api-dev-overduePolicies"
+              }
+            },
+            "PersistPoliciesLogGroup": {
+              "Type": "AWS::Logs::LogGroup",
+              "Properties": {
+                "LogGroupName": "/aws/lambda/adapter-policy-api-dev-persistPolicies"
+              }
+            },
+            "IamRoleLambdaExecution": {
+              "Type": "AWS::IAM::Role",
+              "Properties": {
+                "AssumeRolePolicyDocument": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Principal": {
+                        "Service": [
+                          "lambda.amazonaws.com"
+                        ]
+                      },
+                      "Action": [
+                        "sts:AssumeRole"
+                      ]
+                    }
+                  ]
+                },
+                "Policies": [
+                  {
+                    "PolicyName": {
+                      "Fn::Join": [
+                        "-",
+                        [
+                          "adapter-policy-api",
+                          "dev",
+                          "lambda"
+                        ]
+                      ]
+                    },
+                    "PolicyDocument": {
+                      "Version": "2012-10-17",
+                      "Statement": [
+                        {
+                          "Effect": "Allow",
+                          "Action": [
+                            "logs:CreateLogStream",
+                            "logs:CreateLogGroup",
+                            "logs:TagResource"
+                          ],
+                          "Resource": [
+                            {
+                              "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/adapter-policy-api-dev*:*"
+                            }
+                          ]
+                        },
+                        {
+                          "Effect": "Allow",
+                          "Action": [
+                            "logs:PutLogEvents"
+                          ],
+                          "Resource": [
+                            {
+                              "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/adapter-policy-api-dev*:*:*"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "Path": "/",
+                "RoleName": {
+                  "Fn::Join": [
+                    "-",
+                    [
+                      "adapter-policy-api",
+                      "dev",
+                      {
+                        "Ref": "AWS::Region"
+                      },
+                      "lambdaRole"
+                    ]
+                  ]
+                }
+              }
+            },
+            "OverduePoliciesLambdaFunction": {
+              "Type": "AWS::Lambda::Function",
+              "Properties": {
+                "Code": {
+                  "S3Bucket": "serverless-framework-deployments-ap-southeast-2-d151d92f-2d6c",
+                  "S3Key": "serverless/adapter-policy-api/dev/1796547865274-2026-12-06T09:04:25.274Z/adapter-policy-api-0.0.1-SNAPSHOT.jar"
+                },
+                "Handler": "au.gov.nsw.icare.lambda.OverduePolicies::handleRequest",
+                "Runtime": "java21",
+                "FunctionName": "adapter-policy-api-dev-overduePolicies",
+                "MemorySize": 512,
+                "Timeout": 15,
+                "Environment": {
+                  "Variables": {
+                    "APP_ENV": "dev"
+                  }
+                },
+                "Role": {
+                  "Fn::GetAtt": [
+                    "IamRoleLambdaExecution",
+                    "Arn"
+                  ]
+                }
+              },
+              "DependsOn": [
+                "OverduePoliciesLogGroup"
+              ]
+            },
+            "PersistPoliciesLambdaFunction": {
+              "Type": "AWS::Lambda::Function",
+              "Properties": {
+                "Code": {
+                  "S3Bucket": "serverless-framework-deployments-ap-southeast-2-d151d92f-2d6c",
+                  "S3Key": "serverless/adapter-policy-api/dev/1796547865274-2026-12-06T09:04:25.274Z/adapter-policy-api-0.0.1-SNAPSHOT.jar"
+                },
+                "Handler": "au.gov.nsw.icare.lambda.PersistPolicies::handleRequest",
+                "Runtime": "java21",
+                "FunctionName": "adapter-policy-api-dev-persistPolicies",
+                "MemorySize": 512,
+                "Timeout": 15,
+                "Environment": {
+                  "Variables": {
+                    "APP_ENV": "dev"
+                  }
+                },
+                "Role": {
+                  "Fn::GetAtt": [
+                    "IamRoleLambdaExecution",
+                    "Arn"
+                  ]
+                }
+              },
+              "DependsOn": [
+                "PersistPoliciesLogGroup"
+              ]
+            },
+            "OverduePoliciesLambdaVersioneOUoPmCCwwMKGpvpnpMAUIreUotqRKKVXH5WOK9o": {
+              "Type": "AWS::Lambda::Version",
+              "DeletionPolicy": "Retain",
+              "Properties": {
+                "FunctionName": {
+                  "Ref": "OverduePoliciesLambdaFunction"
+                },
+                "CodeSha256": "LA1Fi+ejQ6dEVystPwa2p/7FJNwfftKAnyaxPrJY+Mk="
+              }
+            },
+            "PersistPoliciesLambdaVersionjey0FjaaBsijitmnzQBRodY4KjWJvMBdNuOYHrL1po": {
+              "Type": "AWS::Lambda::Version",
+              "DeletionPolicy": "Retain",
+              "Properties": {
+                "FunctionName": {
+                  "Ref": "PersistPoliciesLambdaFunction"
+                },
+                "CodeSha256": "LA1Fi+ejQ6dEVystPwa2p/7FJNwfftKAnyaxPrJY+Mk="
+              }
+            },
+            "HttpApi": {
+              "Type": "AWS::ApiGatewayV2::Api",
+              "Properties": {
+                "Name": "dev-adapter-policy-api",
+                "ProtocolType": "HTTP"
+              }
+            },
+            "HttpApiStage": {
+              "Type": "AWS::ApiGatewayV2::Stage",
+              "Properties": {
+                "ApiId": {
+                  "Ref": "HttpApi"
+                },
+                "StageName": "$default",
+                "AutoDeploy": true,
+                "DefaultRouteSettings": {
+                  "DetailedMetricsEnabled": false
+                }
+              }
+            },
+            "OverduePoliciesLambdaPermissionHttpApi": {
+              "Type": "AWS::Lambda::Permission",
+              "Properties": {
+                "FunctionName": {
+                  "Fn::GetAtt": [
+                    "OverduePoliciesLambdaFunction",
+                    "Arn"
+                  ]
+                },
+                "Action": "lambda:InvokeFunction",
+                "Principal": "apigateway.amazonaws.com",
+                "SourceArn": {
+                  "Fn::Join": [
+                    "",
+                    [
+                      "arn:",
+                      {
+                        "Ref": "AWS::Partition"
+                      },
+                      ":execute-api:",
+                      {
+                        "Ref": "AWS::Region"
+                      },
+                      ":",
+                      {
+                        "Ref": "AWS::AccountId"
+                      },
+                      ":",
+                      {
+                        "Ref": "HttpApi"
+                      },
+                      "/*"
+                    ]
+                  ]
+                }
+              }
+            },
+            "HttpApiIntegrationOverduePolicies": {
+              "Type": "AWS::ApiGatewayV2::Integration",
+              "Properties": {
+                "ApiId": {
+                  "Ref": "HttpApi"
+                },
+                "IntegrationType": "AWS_PROXY",
+                "IntegrationUri": {
+                  "Fn::GetAtt": [
+                    "OverduePoliciesLambdaFunction",
+                    "Arn"
+                  ]
+                },
+                "PayloadFormatVersion": "2.0",
+                "TimeoutInMillis": 30000
+              }
+            },
+            "HttpApiRouteGetApiOverduepolicies": {
+              "Type": "AWS::ApiGatewayV2::Route",
+              "Properties": {
+                "ApiId": {
+                  "Ref": "HttpApi"
+                },
+                "RouteKey": "GET /api/overduepolicies",
+                "Target": {
+                  "Fn::Join": [
+                    "/",
+                    [
+                      "integrations",
+                      {
+                        "Ref": "HttpApiIntegrationOverduePolicies"
+                      }
+                    ]
+                  ]
+                }
+              },
+              "DependsOn": "HttpApiIntegrationOverduePolicies"
+            },
+            "PersistPoliciesLambdaPermissionHttpApi": {
+              "Type": "AWS::Lambda::Permission",
+              "Properties": {
+                "FunctionName": {
+                  "Fn::GetAtt": [
+                    "PersistPoliciesLambdaFunction",
+                    "Arn"
+                  ]
+                },
+                "Action": "lambda:InvokeFunction",
+                "Principal": "apigateway.amazonaws.com",
+                "SourceArn": {
+                  "Fn::Join": [
+                    "",
+                    [
+                      "arn:",
+                      {
+                        "Ref": "AWS::Partition"
+                      },
+                      ":execute-api:",
+                      {
+                        "Ref": "AWS::Region"
+                      },
+                      ":",
+                      {
+                        "Ref": "AWS::AccountId"
+                      },
+                      ":",
+                      {
+                        "Ref": "HttpApi"
+                      },
+                      "/*"
+                    ]
+                  ]
+                }
+              }
+            },
+            "HttpApiIntegrationPersistPolicies": {
+              "Type": "AWS::ApiGatewayV2::Integration",
+              "Properties": {
+                "ApiId": {
+                  "Ref": "HttpApi"
+                },
+                "IntegrationType": "AWS_PROXY",
+                "IntegrationUri": {
+                  "Fn::GetAtt": [
+                    "PersistPoliciesLambdaFunction",
+                    "Arn"
+                  ]
+                },
+                "PayloadFormatVersion": "2.0",
+                "TimeoutInMillis": 30000
+              }
+            },
+            "HttpApiRoutePostApiPersistpolicies": {
+              "Type": "AWS::ApiGatewayV2::Route",
+              "Properties": {
+                "ApiId": {
+                  "Ref": "HttpApi"
+                },
+                "RouteKey": "POST /api/persistpolicies",
+                "Target": {
+                  "Fn::Join": [
+                    "/",
+                    [
+                      "integrations",
+                      {
+                        "Ref": "HttpApiIntegrationPersistPolicies"
+                      }
+                    ]
+                  ]
+                }
+              },
+              "DependsOn": "HttpApiIntegrationPersistPolicies"
+            }
+          },
+          "Outputs": {
+            "ServerlessDeploymentBucketName": {
+              "Value": "serverless-framework-deployments-ap-southeast-2-d151d92f-2d6c",
+              "Export": {
+                "Name": "sls-adapter-policy-api-dev-ServerlessDeploymentBucketName"
+              }
+            },
+            "OverduePoliciesLambdaFunctionQualifiedArn": {
+              "Description": "Current Lambda function version",
+              "Value": {
+                "Ref": "OverduePoliciesLambdaVersioneOUoPmCCwwMKGpvpnpMAUIreUotqRKKVXH5WOK9o"
+              },
+              "Export": {
+                "Name": "sls-adapter-policy-api-dev-OverduePoliciesLambdaFunctionQualifiedArn"
+              }
+            },
+            "PersistPoliciesLambdaFunctionQualifiedArn": {
+              "Description": "Current Lambda function version",
+              "Value": {
+                "Ref": "PersistPoliciesLambdaVersionjey0FjaaBsijitmnzQBRodY4KjWJvMBdNuOYHrL1po"
+              },
+              "Export": {
+                "Name": "sls-adapter-policy-api-dev-PersistPoliciesLambdaFunctionQualifiedArn"
+              }
+            },
+            "HttpApiId": {
+              "Description": "Id of the HTTP API",
+              "Value": {
+                "Ref": "HttpApi"
+              },
+              "Export": {
+                "Name": "sls-adapter-policy-api-dev-HttpApiId"
+              }
+            },
+            "HttpApiUrl": {
+              "Description": "URL of the HTTP API",
+              "Value": {
+                "Fn::Join": [
+                  "",
+                  [
+                    "https://",
+                    {
+                      "Ref": "HttpApi"
+                    },
+                    ".execute-api.",
+                    {
+                      "Ref": "AWS::Region"
+                    },
+                    ".",
+                    {
+                      "Ref": "AWS::URLSuffix"
+                    }
+                  ]
+                ]
+              },
+              "Export": {
+                "Name": "sls-adapter-policy-api-dev-HttpApiUrl"
+              }
+            }
+          }
+        },
+        "vpc": {}
+      },
+      "package": {
+        "artifact": "target/adapter-policy-api-0.0.1-SNAPSHOT.jar",
+        "artifactsS3KeyDirname": "serverless/adapter-policy-api/dev/code-artifacts",
+        "deploymentBucket": "serverless-framework-deployments-ap-southeast-2-d151d92f-2d6c",
+        "artifactDirectoryName": "serverless/adapter-policy-api/dev/1796547865274-2026-12-06T09:04:25.274Z"
+      },
+      "functions": {
+        "overduePolicies": {
+          "handler": "au.gov.nsw.icare.lambda.OverduePolicies::handleRequest",
+          "events": [
+            {
+              "httpApi": {
+                "path": "/api/overduepolicies",
+                "method": "get"
+              },
+              "resolvedMethod": "GET",
+              "resolvedPath": "/api/overduepolicies"
+            }
+          ],
+          "name": "adapter-policy-api-dev-overduePolicies",
+          "package": {},
+          "timeout": 15,
+          "memory": 512,
+          "runtime": "java21",
+          "vpc": {},
+          "versionLogicalId": "OverduePoliciesLambdaVersioneOUoPmCCwwMKGpvpnpMAUIreUotqRKKVXH5WOK9o"
+        },
+        "persistPolicies": {
+          "handler": "au.gov.nsw.icare.lambda.PersistPolicies::handleRequest",
+          "events": [
+            {
+              "httpApi": {
+                "path": "/api/persistpolicies",
+                "method": "post"
+              },
+              "resolvedMethod": "POST",
+              "resolvedPath": "/api/persistpolicies"
+            }
+          ],
+          "name": "adapter-policy-api-dev-persistPolicies",
+          "package": {},
+          "timeout": 15,
+          "memory": 512,
+          "runtime": "java21",
+          "vpc": {},
+          "versionLogicalId": "PersistPoliciesLambdaVersionjey0FjaaBsijitmnzQBRodY4KjWJvMBdNuOYHrL1po"
+        }
+      }
+    },
+    "provider": {
+      "name": "aws",
+      "runtime": "java21",
+      "region": "ap-southeast-2",
+      "memorySize": 512,
+      "timeout": 15,
+      "environment": {
+        "APP_ENV": "dev"
+      },
+      "stage": "dev",
+      "versionFunctions": true,
+      "compiledCloudFormationTemplate": {
+        "AWSTemplateFormatVersion": "2010-09-09",
+        "Description": "The AWS CloudFormation template for this Serverless application",
+        "Resources": {
+          "OverduePoliciesLogGroup": {
+            "Type": "AWS::Logs::LogGroup",
+            "Properties": {
+              "LogGroupName": "/aws/lambda/adapter-policy-api-dev-overduePolicies"
+            }
+          },
+          "PersistPoliciesLogGroup": {
+            "Type": "AWS::Logs::LogGroup",
+            "Properties": {
+              "LogGroupName": "/aws/lambda/adapter-policy-api-dev-persistPolicies"
+            }
+          },
+          "IamRoleLambdaExecution": {
+            "Type": "AWS::IAM::Role",
+            "Properties": {
+              "AssumeRolePolicyDocument": {
+                "Version": "2012-10-17",
+                "Statement": [
+                  {
+                    "Effect": "Allow",
+                    "Principal": {
+                      "Service": [
+                        "lambda.amazonaws.com"
+                      ]
+                    },
+                    "Action": [
+                      "sts:AssumeRole"
+                    ]
+                  }
+                ]
+              },
+              "Policies": [
+                {
+                  "PolicyName": {
+                    "Fn::Join": [
+                      "-",
+                      [
+                        "adapter-policy-api",
+                        "dev",
+                        "lambda"
+                      ]
+                    ]
+                  },
+                  "PolicyDocument": {
+                    "Version": "2012-10-17",
+                    "Statement": [
+                      {
+                        "Effect": "Allow",
+                        "Action": [
+                          "logs:CreateLogStream",
+                          "logs:CreateLogGroup",
+                          "logs:TagResource"
+                        ],
+                        "Resource": [
+                          {
+                            "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/adapter-policy-api-dev*:*"
+                          }
+                        ]
+                      },
+                      {
+                        "Effect": "Allow",
+                        "Action": [
+                          "logs:PutLogEvents"
+                        ],
+                        "Resource": [
+                          {
+                            "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/adapter-policy-api-dev*:*:*"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "Path": "/",
+              "RoleName": {
+                "Fn::Join": [
+                  "-",
+                  [
+                    "adapter-policy-api",
+                    "dev",
+                    {
+                      "Ref": "AWS::Region"
+                    },
+                    "lambdaRole"
+                  ]
+                ]
+              }
+            }
+          },
+          "OverduePoliciesLambdaFunction": {
+            "Type": "AWS::Lambda::Function",
+            "Properties": {
+              "Code": {
+                "S3Bucket": "serverless-framework-deployments-ap-southeast-2-d151d92f-2d6c",
+                "S3Key": "serverless/adapter-policy-api/dev/1796547865274-2026-12-06T09:04:25.274Z/adapter-policy-api-0.0.1-SNAPSHOT.jar"
+              },
+              "Handler": "au.gov.nsw.icare.lambda.OverduePolicies::handleRequest",
+              "Runtime": "java21",
+              "FunctionName": "adapter-policy-api-dev-overduePolicies",
+              "MemorySize": 512,
+              "Timeout": 15,
+              "Environment": {
+                "Variables": {
+                  "APP_ENV": "dev"
+                }
+              },
+              "Role": {
+                "Fn::GetAtt": [
+                  "IamRoleLambdaExecution",
+                  "Arn"
+                ]
+              }
+            },
+            "DependsOn": [
+              "OverduePoliciesLogGroup"
+            ]
+          },
+          "PersistPoliciesLambdaFunction": {
+            "Type": "AWS::Lambda::Function",
+            "Properties": {
+              "Code": {
+                "S3Bucket": "serverless-framework-deployments-ap-southeast-2-d151d92f-2d6c",
+                "S3Key": "serverless/adapter-policy-api/dev/1796547865274-2026-12-06T09:04:25.274Z/adapter-policy-api-0.0.1-SNAPSHOT.jar"
+              },
+              "Handler": "au.gov.nsw.icare.lambda.PersistPolicies::handleRequest",
+              "Runtime": "java21",
+              "FunctionName": "adapter-policy-api-dev-persistPolicies",
+              "MemorySize": 512,
+              "Timeout": 15,
+              "Environment": {
+                "Variables": {
+                  "APP_ENV": "dev"
+                }
+              },
+              "Role": {
+                "Fn::GetAtt": [
+                  "IamRoleLambdaExecution",
+                  "Arn"
+                ]
+              }
+            },
+            "DependsOn": [
+              "PersistPoliciesLogGroup"
+            ]
+          },
+          "OverduePoliciesLambdaVersioneOUoPmCCwwMKGpvpnpMAUIreUotqRKKVXH5WOK9o": {
+            "Type": "AWS::Lambda::Version",
+            "DeletionPolicy": "Retain",
+            "Properties": {
+              "FunctionName": {
+                "Ref": "OverduePoliciesLambdaFunction"
+              },
+              "CodeSha256": "LA1Fi+ejQ6dEVystPwa2p/7FJNwfftKAnyaxPrJY+Mk="
+            }
+          },
+          "PersistPoliciesLambdaVersionjey0FjaaBsijitmnzQBRodY4KjWJvMBdNuOYHrL1po": {
+            "Type": "AWS::Lambda::Version",
+            "DeletionPolicy": "Retain",
+            "Properties": {
+              "FunctionName": {
+                "Ref": "PersistPoliciesLambdaFunction"
+              },
+              "CodeSha256": "LA1Fi+ejQ6dEVystPwa2p/7FJNwfftKAnyaxPrJY+Mk="
+            }
+          },
+          "HttpApi": {
+            "Type": "AWS::ApiGatewayV2::Api",
+            "Properties": {
+              "Name": "dev-adapter-policy-api",
+              "ProtocolType": "HTTP"
+            }
+          },
+          "HttpApiStage": {
+            "Type": "AWS::ApiGatewayV2::Stage",
+            "Properties": {
+              "ApiId": {
+                "Ref": "HttpApi"
+              },
+              "StageName": "$default",
+              "AutoDeploy": true,
+              "DefaultRouteSettings": {
+                "DetailedMetricsEnabled": false
+              }
+            }
+          },
+          "OverduePoliciesLambdaPermissionHttpApi": {
+            "Type": "AWS::Lambda::Permission",
+            "Properties": {
+              "FunctionName": {
+                "Fn::GetAtt": [
+                  "OverduePoliciesLambdaFunction",
+                  "Arn"
+                ]
+              },
+              "Action": "lambda:InvokeFunction",
+              "Principal": "apigateway.amazonaws.com",
+              "SourceArn": {
+                "Fn::Join": [
+                  "",
+                  [
+                    "arn:",
+                    {
+                      "Ref": "AWS::Partition"
+                    },
+                    ":execute-api:",
+                    {
+                      "Ref": "AWS::Region"
+                    },
+                    ":",
+                    {
+                      "Ref": "AWS::AccountId"
+                    },
+                    ":",
+                    {
+                      "Ref": "HttpApi"
+                    },
+                    "/*"
+                  ]
+                ]
+              }
+            }
+          },
+          "HttpApiIntegrationOverduePolicies": {
+            "Type": "AWS::ApiGatewayV2::Integration",
+            "Properties": {
+              "ApiId": {
+                "Ref": "HttpApi"
+              },
+              "IntegrationType": "AWS_PROXY",
+              "IntegrationUri": {
+                "Fn::GetAtt": [
+                  "OverduePoliciesLambdaFunction",
+                  "Arn"
+                ]
+              },
+              "PayloadFormatVersion": "2.0",
+              "TimeoutInMillis": 30000
+            }
+          },
+          "HttpApiRouteGetApiOverduepolicies": {
+            "Type": "AWS::ApiGatewayV2::Route",
+            "Properties": {
+              "ApiId": {
+                "Ref": "HttpApi"
+              },
+              "RouteKey": "GET /api/overduepolicies",
+              "Target": {
+                "Fn::Join": [
+                  "/",
+                  [
+                    "integrations",
+                    {
+                      "Ref": "HttpApiIntegrationOverduePolicies"
+                    }
+                  ]
+                ]
+              }
+            },
+            "DependsOn": "HttpApiIntegrationOverduePolicies"
+          },
+          "PersistPoliciesLambdaPermissionHttpApi": {
+            "Type": "AWS::Lambda::Permission",
+            "Properties": {
+              "FunctionName": {
+                "Fn::GetAtt": [
+                  "PersistPoliciesLambdaFunction",
+                  "Arn"
+                ]
+              },
+              "Action": "lambda:InvokeFunction",
+              "Principal": "apigateway.amazonaws.com",
+              "SourceArn": {
+                "Fn::Join": [
+                  "",
+                  [
+                    "arn:",
+                    {
+                      "Ref": "AWS::Partition"
+                    },
+                    ":execute-api:",
+                    {
+                      "Ref": "AWS::Region"
+                    },
+                    ":",
+                    {
+                      "Ref": "AWS::AccountId"
+                    },
+                    ":",
+                    {
+                      "Ref": "HttpApi"
+                    },
+                    "/*"
+                  ]
+                ]
+              }
+            }
+          },
+          "HttpApiIntegrationPersistPolicies": {
+            "Type": "AWS::ApiGatewayV2::Integration",
+            "Properties": {
+              "ApiId": {
+                "Ref": "HttpApi"
+              },
+              "IntegrationType": "AWS_PROXY",
+              "IntegrationUri": {
+                "Fn::GetAtt": [
+                  "PersistPoliciesLambdaFunction",
+                  "Arn"
+                ]
+              },
+              "PayloadFormatVersion": "2.0",
+              "TimeoutInMillis": 30000
+            }
+          },
+          "HttpApiRoutePostApiPersistpolicies": {
+            "Type": "AWS::ApiGatewayV2::Route",
+            "Properties": {
+              "ApiId": {
+                "Ref": "HttpApi"
+              },
+              "RouteKey": "POST /api/persistpolicies",
+              "Target": {
+                "Fn::Join": [
+                  "/",
+                  [
+                    "integrations",
+                    {
+                      "Ref": "HttpApiIntegrationPersistPolicies"
+                    }
+                  ]
+                ]
+              }
+            },
+            "DependsOn": "HttpApiIntegrationPersistPolicies"
+          }
+        },
+        "Outputs": {
+          "ServerlessDeploymentBucketName": {
+            "Value": "serverless-framework-deployments-ap-southeast-2-d151d92f-2d6c",
+            "Export": {
+              "Name": "sls-adapter-policy-api-dev-ServerlessDeploymentBucketName"
+            }
+          },
+          "OverduePoliciesLambdaFunctionQualifiedArn": {
+            "Description": "Current Lambda function version",
+            "Value": {
+              "Ref": "OverduePoliciesLambdaVersioneOUoPmCCwwMKGpvpnpMAUIreUotqRKKVXH5WOK9o"
+            },
+            "Export": {
+              "Name": "sls-adapter-policy-api-dev-OverduePoliciesLambdaFunctionQualifiedArn"
+            }
+          },
+          "PersistPoliciesLambdaFunctionQualifiedArn": {
+            "Description": "Current Lambda function version",
+            "Value": {
+              "Ref": "PersistPoliciesLambdaVersionjey0FjaaBsijitmnzQBRodY4KjWJvMBdNuOYHrL1po"
+            },
+            "Export": {
+              "Name": "sls-adapter-policy-api-dev-PersistPoliciesLambdaFunctionQualifiedArn"
+            }
+          },
+          "HttpApiId": {
+            "Description": "Id of the HTTP API",
+            "Value": {
+              "Ref": "HttpApi"
+            },
+            "Export": {
+              "Name": "sls-adapter-policy-api-dev-HttpApiId"
+            }
+          },
+          "HttpApiUrl": {
+            "Description": "URL of the HTTP API",
+            "Value": {
+              "Fn::Join": [
+                "",
+                [
+                  "https://",
+                  {
+                    "Ref": "HttpApi"
+                  },
+                  ".execute-api.",
+                  {
+                    "Ref": "AWS::Region"
+                  },
+                  ".",
+                  {
+                    "Ref": "AWS::URLSuffix"
+                  }
+                ]
+              ]
+            },
+            "Export": {
+              "Name": "sls-adapter-policy-api-dev-HttpApiUrl"
+            }
+          }
+        }
+      },
+      "vpc": {}
+    },
+    "dashboard": {
+      "isEnabledForService": false,
+      "requiredAuthentication": false,
+      "orgFeaturesInUse": null,
+      "orgObservabilityIntegrations": null,
+      "serviceAppId": null,
+      "serviceProvider": null,
+      "instanceParameters": null
+    },
+    "serviceRawFile": "service: adapter-policy-api\r\n\r\nframeworkVersion: '4'\r\n\r\nprovider:\r\n  name: aws\r\n  runtime: java21 # Supports java17, java21, etc.\r\n  region: ap-southeast-2\r\n  memorySize: 512 # Java typically benefits from >=512MB for faster cold starts\r\n  timeout: 15\r\n  environment:\r\n    APP_ENV: dev\r\n\r\npackage:\r\n  # Point directly to the shaded/fat JAR built by Maven or Gradle\r\n  artifact: target/adapter-policy-api-0.0.1-SNAPSHOT.jar\r\n\r\nfunctions:\r\n  #Invoke locally \r\n  #If Error Please start the Docker daemon\r\n  #%>export DOCKER_HOST=\"npipe:////./pipe/dockerDesktopLinuxEngine\"\r\n  #%>serverless invoke local --function overduePolicies --docker\r\n  overduePolicies:\r\n    handler: au.gov.nsw.icare.lambda.OverduePolicies::handleRequest\r\n    events:\r\n      - httpApi:\r\n          path: /api/overduepolicies\r\n          method: get\r\n\r\n  #Invoke locally \r\n  #If Error Please start the Docker daemon\r\n  #%>EXPORT DOCKER_HOST=\"npipe:////./pipe/dockerDesktopLinuxEngine\"\r\n  #%>serverless invoke local --function persistPolicies --docker --data '{\"key\": \"value\"}'\r\n  persistPolicies:\r\n    handler: au.gov.nsw.icare.lambda.PersistPolicies::handleRequest\r\n    events:\r\n      - httpApi:\r\n          path: /api/persistpolicies\r\n          method: post\r\n",
+    "command": [
+      "deploy"
+    ],
+    "options": {
+      "stage": "dev",
+      "region": "ap-southeast-2"
+    },
+    "orgId": "fd1d4158-8144-4901-9d73-0dd55e31d4dc",
+    "orgName": "bluej",
+    "userId": "1kxzL810zn5JKys8Gy",
+    "userName": "bluej",
+    "serviceProviderAwsAccountId": "146554952553",
+    "serviceProviderAwsCfStackName": "adapter-policy-api-dev",
+    "serviceProviderAwsCfStackId": "arn:aws:cloudformation:ap-southeast-2:146554952553:stack/adapter-policy-api-dev/0a906c60-f154-11f1-8dc5-0affc9f62ced",
+    "serviceProviderAwsCfStackCreated": "2026-12-06T09:04:28.275Z",
+    "serviceProviderAwsCfStackUpdated": null,
+    "serviceProviderAwsCfStackStatus": "CREATE_COMPLETE",
+    "serviceProviderAwsCfStackOutputs": [
+      {
+        "OutputKey": "PersistPoliciesLambdaFunctionQualifiedArn",
+        "OutputValue": "arn:aws:lambda:ap-southeast-2:146554952553:function:adapter-policy-api-dev-persistPolicies:2",
+        "Description": "Current Lambda function version",
+        "ExportName": "sls-adapter-policy-api-dev-PersistPoliciesLambdaFunctionQualifiedArn"
+      },
+      {
+        "OutputKey": "HttpApiId",
+        "OutputValue": "iftz302blh",
+        "Description": "Id of the HTTP API",
+        "ExportName": "sls-adapter-policy-api-dev-HttpApiId"
+      },
+      {
+        "OutputKey": "OverduePoliciesLambdaFunctionQualifiedArn",
+        "OutputValue": "arn:aws:lambda:ap-southeast-2:146554952553:function:adapter-policy-api-dev-overduePolicies:2",
+        "Description": "Current Lambda function version",
+        "ExportName": "sls-adapter-policy-api-dev-OverduePoliciesLambdaFunctionQualifiedArn"
+      },
+      {
+        "OutputKey": "ServerlessDeploymentBucketName",
+        "OutputValue": "serverless-framework-deployments-ap-southeast-2-d151d92f-2d6c",
+        "ExportName": "sls-adapter-policy-api-dev-ServerlessDeploymentBucketName"
+      },
+      {
+        "OutputKey": "HttpApiUrl",
+        "OutputValue": "https://iftz302blh.execute-api.ap-southeast-2.amazonaws.com",
+        "Description": "URL of the HTTP API",
+        "ExportName": "sls-adapter-policy-api-dev-HttpApiUrl"
+      }
+    ],
+    "compiledCloudFormationTemplate": {
+      "AWSTemplateFormatVersion": "2010-09-09",
+      "Description": "The AWS CloudFormation template for this Serverless application",
+      "Resources": {
+        "OverduePoliciesLogGroup": {
+          "Type": "AWS::Logs::LogGroup",
+          "Properties": {
+            "LogGroupName": "/aws/lambda/adapter-policy-api-dev-overduePolicies"
+          }
+        },
+        "PersistPoliciesLogGroup": {
+          "Type": "AWS::Logs::LogGroup",
+          "Properties": {
+            "LogGroupName": "/aws/lambda/adapter-policy-api-dev-persistPolicies"
+          }
+        },
+        "IamRoleLambdaExecution": {
+          "Type": "AWS::IAM::Role",
+          "Properties": {
+            "AssumeRolePolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Principal": {
+                    "Service": [
+                      "lambda.amazonaws.com"
+                    ]
+                  },
+                  "Action": [
+                    "sts:AssumeRole"
+                  ]
+                }
+              ]
+            },
+            "Policies": [
+              {
+                "PolicyName": {
+                  "Fn::Join": [
+                    "-",
+                    [
+                      "adapter-policy-api",
+                      "dev",
+                      "lambda"
+                    ]
+                  ]
+                },
+                "PolicyDocument": {
+                  "Version": "2012-10-17",
+                  "Statement": [
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "logs:CreateLogStream",
+                        "logs:CreateLogGroup",
+                        "logs:TagResource"
+                      ],
+                      "Resource": [
+                        {
+                          "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/adapter-policy-api-dev*:*"
+                        }
+                      ]
+                    },
+                    {
+                      "Effect": "Allow",
+                      "Action": [
+                        "logs:PutLogEvents"
+                      ],
+                      "Resource": [
+                        {
+                          "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/adapter-policy-api-dev*:*:*"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "Path": "/",
+            "RoleName": {
+              "Fn::Join": [
+                "-",
+                [
+                  "adapter-policy-api",
+                  "dev",
+                  {
+                    "Ref": "AWS::Region"
+                  },
+                  "lambdaRole"
+                ]
+              ]
+            }
+          }
+        },
+        "OverduePoliciesLambdaFunction": {
+          "Type": "AWS::Lambda::Function",
+          "Properties": {
+            "Code": {
+              "S3Bucket": "serverless-framework-deployments-ap-southeast-2-d151d92f-2d6c",
+              "S3Key": "serverless/adapter-policy-api/dev/1796547865274-2026-12-06T09:04:25.274Z/adapter-policy-api-0.0.1-SNAPSHOT.jar"
+            },
+            "Handler": "au.gov.nsw.icare.lambda.OverduePolicies::handleRequest",
+            "Runtime": "java21",
+            "FunctionName": "adapter-policy-api-dev-overduePolicies",
+            "MemorySize": 512,
+            "Timeout": 15,
+            "Environment": {
+              "Variables": {
+                "APP_ENV": "dev"
+              }
+            },
+            "Role": {
+              "Fn::GetAtt": [
+                "IamRoleLambdaExecution",
+                "Arn"
+              ]
+            }
+          },
+          "DependsOn": [
+            "OverduePoliciesLogGroup"
+          ]
+        },
+        "PersistPoliciesLambdaFunction": {
+          "Type": "AWS::Lambda::Function",
+          "Properties": {
+            "Code": {
+              "S3Bucket": "serverless-framework-deployments-ap-southeast-2-d151d92f-2d6c",
+              "S3Key": "serverless/adapter-policy-api/dev/1796547865274-2026-12-06T09:04:25.274Z/adapter-policy-api-0.0.1-SNAPSHOT.jar"
+            },
+            "Handler": "au.gov.nsw.icare.lambda.PersistPolicies::handleRequest",
+            "Runtime": "java21",
+            "FunctionName": "adapter-policy-api-dev-persistPolicies",
+            "MemorySize": 512,
+            "Timeout": 15,
+            "Environment": {
+              "Variables": {
+                "APP_ENV": "dev"
+              }
+            },
+            "Role": {
+              "Fn::GetAtt": [
+                "IamRoleLambdaExecution",
+                "Arn"
+              ]
+            }
+          },
+          "DependsOn": [
+            "PersistPoliciesLogGroup"
+          ]
+        },
+        "OverduePoliciesLambdaVersioneOUoPmCCwwMKGpvpnpMAUIreUotqRKKVXH5WOK9o": {
+          "Type": "AWS::Lambda::Version",
+          "DeletionPolicy": "Retain",
+          "Properties": {
+            "FunctionName": {
+              "Ref": "OverduePoliciesLambdaFunction"
+            },
+            "CodeSha256": "LA1Fi+ejQ6dEVystPwa2p/7FJNwfftKAnyaxPrJY+Mk="
+          }
+        },
+        "PersistPoliciesLambdaVersionjey0FjaaBsijitmnzQBRodY4KjWJvMBdNuOYHrL1po": {
+          "Type": "AWS::Lambda::Version",
+          "DeletionPolicy": "Retain",
+          "Properties": {
+            "FunctionName": {
+              "Ref": "PersistPoliciesLambdaFunction"
+            },
+            "CodeSha256": "LA1Fi+ejQ6dEVystPwa2p/7FJNwfftKAnyaxPrJY+Mk="
+          }
+        },
+        "HttpApi": {
+          "Type": "AWS::ApiGatewayV2::Api",
+          "Properties": {
+            "Name": "dev-adapter-policy-api",
+            "ProtocolType": "HTTP"
+          }
+        },
+        "HttpApiStage": {
+          "Type": "AWS::ApiGatewayV2::Stage",
+          "Properties": {
+            "ApiId": {
+              "Ref": "HttpApi"
+            },
+            "StageName": "$default",
+            "AutoDeploy": true,
+            "DefaultRouteSettings": {
+              "DetailedMetricsEnabled": false
+            }
+          }
+        },
+        "OverduePoliciesLambdaPermissionHttpApi": {
+          "Type": "AWS::Lambda::Permission",
+          "Properties": {
+            "FunctionName": {
+              "Fn::GetAtt": [
+                "OverduePoliciesLambdaFunction",
+                "Arn"
+              ]
+            },
+            "Action": "lambda:InvokeFunction",
+            "Principal": "apigateway.amazonaws.com",
+            "SourceArn": {
+              "Fn::Join": [
+                "",
+                [
+                  "arn:",
+                  {
+                    "Ref": "AWS::Partition"
+                  },
+                  ":execute-api:",
+                  {
+                    "Ref": "AWS::Region"
+                  },
+                  ":",
+                  {
+                    "Ref": "AWS::AccountId"
+                  },
+                  ":",
+                  {
+                    "Ref": "HttpApi"
+                  },
+                  "/*"
+                ]
+              ]
+            }
+          }
+        },
+        "HttpApiIntegrationOverduePolicies": {
+          "Type": "AWS::ApiGatewayV2::Integration",
+          "Properties": {
+            "ApiId": {
+              "Ref": "HttpApi"
+            },
+            "IntegrationType": "AWS_PROXY",
+            "IntegrationUri": {
+              "Fn::GetAtt": [
+                "OverduePoliciesLambdaFunction",
+                "Arn"
+              ]
+            },
+            "PayloadFormatVersion": "2.0",
+            "TimeoutInMillis": 30000
+          }
+        },
+        "HttpApiRouteGetApiOverduepolicies": {
+          "Type": "AWS::ApiGatewayV2::Route",
+          "Properties": {
+            "ApiId": {
+              "Ref": "HttpApi"
+            },
+            "RouteKey": "GET /api/overduepolicies",
+            "Target": {
+              "Fn::Join": [
+                "/",
+                [
+                  "integrations",
+                  {
+                    "Ref": "HttpApiIntegrationOverduePolicies"
+                  }
+                ]
+              ]
+            }
+          },
+          "DependsOn": "HttpApiIntegrationOverduePolicies"
+        },
+        "PersistPoliciesLambdaPermissionHttpApi": {
+          "Type": "AWS::Lambda::Permission",
+          "Properties": {
+            "FunctionName": {
+              "Fn::GetAtt": [
+                "PersistPoliciesLambdaFunction",
+                "Arn"
+              ]
+            },
+            "Action": "lambda:InvokeFunction",
+            "Principal": "apigateway.amazonaws.com",
+            "SourceArn": {
+              "Fn::Join": [
+                "",
+                [
+                  "arn:",
+                  {
+                    "Ref": "AWS::Partition"
+                  },
+                  ":execute-api:",
+                  {
+                    "Ref": "AWS::Region"
+                  },
+                  ":",
+                  {
+                    "Ref": "AWS::AccountId"
+                  },
+                  ":",
+                  {
+                    "Ref": "HttpApi"
+                  },
+                  "/*"
+                ]
+              ]
+            }
+          }
+        },
+        "HttpApiIntegrationPersistPolicies": {
+          "Type": "AWS::ApiGatewayV2::Integration",
+          "Properties": {
+            "ApiId": {
+              "Ref": "HttpApi"
+            },
+            "IntegrationType": "AWS_PROXY",
+            "IntegrationUri": {
+              "Fn::GetAtt": [
+                "PersistPoliciesLambdaFunction",
+                "Arn"
+              ]
+            },
+            "PayloadFormatVersion": "2.0",
+            "TimeoutInMillis": 30000
+          }
+        },
+        "HttpApiRoutePostApiPersistpolicies": {
+          "Type": "AWS::ApiGatewayV2::Route",
+          "Properties": {
+            "ApiId": {
+              "Ref": "HttpApi"
+            },
+            "RouteKey": "POST /api/persistpolicies",
+            "Target": {
+              "Fn::Join": [
+                "/",
+                [
+                  "integrations",
+                  {
+                    "Ref": "HttpApiIntegrationPersistPolicies"
+                  }
+                ]
+              ]
+            }
+          },
+          "DependsOn": "HttpApiIntegrationPersistPolicies"
+        }
+      },
+      "Outputs": {
+        "ServerlessDeploymentBucketName": {
+          "Value": "serverless-framework-deployments-ap-southeast-2-d151d92f-2d6c",
+          "Export": {
+            "Name": "sls-adapter-policy-api-dev-ServerlessDeploymentBucketName"
+          }
+        },
+        "OverduePoliciesLambdaFunctionQualifiedArn": {
+          "Description": "Current Lambda function version",
+          "Value": {
+            "Ref": "OverduePoliciesLambdaVersioneOUoPmCCwwMKGpvpnpMAUIreUotqRKKVXH5WOK9o"
+          },
+          "Export": {
+            "Name": "sls-adapter-policy-api-dev-OverduePoliciesLambdaFunctionQualifiedArn"
+          }
+        },
+        "PersistPoliciesLambdaFunctionQualifiedArn": {
+          "Description": "Current Lambda function version",
+          "Value": {
+            "Ref": "PersistPoliciesLambdaVersionjey0FjaaBsijitmnzQBRodY4KjWJvMBdNuOYHrL1po"
+          },
+          "Export": {
+            "Name": "sls-adapter-policy-api-dev-PersistPoliciesLambdaFunctionQualifiedArn"
+          }
+        },
+        "HttpApiId": {
+          "Description": "Id of the HTTP API",
+          "Value": {
+            "Ref": "HttpApi"
+          },
+          "Export": {
+            "Name": "sls-adapter-policy-api-dev-HttpApiId"
+          }
+        },
+        "HttpApiUrl": {
+          "Description": "URL of the HTTP API",
+          "Value": {
+            "Fn::Join": [
+              "",
+              [
+                "https://",
+                {
+                  "Ref": "HttpApi"
+                },
+                ".execute-api.",
+                {
+                  "Ref": "AWS::Region"
+                },
+                ".",
+                {
+                  "Ref": "AWS::URLSuffix"
+                }
+              ]
+            ]
+          },
+          "Export": {
+            "Name": "sls-adapter-policy-api-dev-HttpApiUrl"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+service: adapter-policy-api
+
+frameworkVersion: '4'
+
+provider:
+  name: aws
+  runtime: java21 # Supports java17, java21, etc.
+  region: ap-southeast-2
+  memorySize: 512 # Java typically benefits from >=512MB for faster cold starts
+  timeout: 15
+  environment:
+    APP_ENV: dev
+
+package:
+  # Point directly to the shaded/fat JAR built by Maven or Gradle
+  artifact: target/adapter-policy-api-0.0.1-SNAPSHOT.jar
+
+functions:
+  #Invoke locally 
+  #If Error Please start the Docker daemon
+  #%>export DOCKER_HOST="npipe:////./pipe/dockerDesktopLinuxEngine"
+  #%>serverless invoke local --function overduePolicies --docker
+  overduePolicies:
+    handler: au.gov.nsw.icare.lambda.OverduePolicies::handleRequest
+    events:
+      - httpApi:
+          path: /api/overduepolicies
+          method: get
+
+  #Invoke locally 
+  #If Error Please start the Docker daemon
+  #%>EXPORT DOCKER_HOST="npipe:////./pipe/dockerDesktopLinuxEngine"
+  #%>serverless invoke local --function persistPolicies --docker --data '{"key": "value"}'
+  persistPolicies:
+    handler: au.gov.nsw.icare.lambda.PersistPolicies::handleRequest
+    events:
+      - httpApi:
+          path: /api/persistpolicies
+          method: post
